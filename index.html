@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050403" />
+  <title>נס גדול היה פה · חנוכה</title>
+  <meta name="description" content="חוויה קצרה בבית אחד בירושלים: חפשו את ארבע האותיות והדליקו את החנוכייה." />
+  <link rel="preload" href="./fonts/FbAtzofen-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/FbAtzofen-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script>
+    // Test aid: ?raf drives animation frames with a timer (for hidden/background preview panes)
+    if (location.search.includes('raf')) window.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now()), 16);
+  </script>
+</head>
+<body>
+  <div id="app" data-state="preload">
+    <!-- 3D stage (Three.js panorama) -->
+    <div id="stage" aria-hidden="true"></div>
+    <img id="stage-fallback" alt="" hidden />
+
+    <!-- Cinematic frame -->
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- 1. Preloader -->
+    <section id="preloader" class="screen" aria-live="polite" aria-label="טוען">
+      <div class="candles" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" aria-label="טעינה">
+        <span class="candle"><i></i></span><span class="candle"><i></i></span>
+        <span class="candle"><i></i></span><span class="candle"><i></i></span>
+        <span class="candle"><i></i></span><span class="candle"><i></i></span>
+        <span class="candle"><i></i></span><span class="candle"><i></i></span>
+      </div>
+      <p class="preloader-label">לילה <span id="night">1</span> מתוך 8</p>
+    </section>
+
+    <!-- 2. Intro -->
+    <section id="intro" class="screen" hidden>
+      <div class="corners corners-top">
+        <span>כ״ה בכסלו · הלילה הראשון</span>
+        <span class="coords" dir="ltr">31.7767°N 35.2345°E</span>
+      </div>
+
+      <div class="intro-center">
+        <p class="kicker rise">חנוכה · חוויה קצרה בבית אחד בירושלים</p>
+        <h1 class="glow-title rise">חפשו את הנס</h1>
+        <p class="lead rise">ארבע פינות. ארבע אותיות. נס אחד.</p>
+        <button id="enter" class="pill-btn enter rise" type="button" aria-label="היכנסו לבית">
+          היכנסו
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+        </button>
+        <p class="note rise">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3z"/><path d="M3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
+          מומלץ עם אוזניות
+        </p>
+      </div>
+
+      <div class="corners corners-bottom">
+        <span>01 / כניסה</span>
+        <span>נ · ג · ה · פ</span>
+      </div>
+    </section>
+
+    <!-- Letterbox bars sit above everything -->
+    <div class="bar bar-top" aria-hidden="true"></div>
+    <div class="bar bar-bottom" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

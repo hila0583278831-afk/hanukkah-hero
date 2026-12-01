@@ -1,0 +1,10 @@
+node_modules
+dist
+.claude
+# raw generator exports (large) and source font files (commercial font, not redistributed)
+assets/_magnific
+assets/fonts
+# working notes that name the author (competition entry stays anonymous)
+CLAUDE.md
+README-HE.md
+design-reference
